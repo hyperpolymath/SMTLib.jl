@@ -262,7 +262,7 @@ This repo keeps the SMT interface modular and independently reusable.
 == Status
 
 Stable, used across the Hyperpolymath verification stack.
-The test suite runs 757 assertions without a solver and over 870 with Z3 installed, covering solver discovery, SMT-LIB generation, parsing,
+The test suite runs 760 assertions without a solver and over 870 with Z3 installed, covering solver discovery, SMT-LIB generation, parsing,
 quantifiers, optimization, theory helpers, unsat cores, and integration tests.
 
 === Release Readiness Baseline
