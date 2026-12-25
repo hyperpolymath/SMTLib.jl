@@ -1595,8 +1595,40 @@ using SMTLib
         @test :a in core4
     end
 
-    # CRG Grade C tests
-    include("e2e_test.jl")
+# ========================================================================
+# cegis and the README's solver-backed examples
+# ========================================================================
+@testset "cegis and README examples" begin
+    z3 = find_solver(:z3)
+    if z3 === nothing || z3.kind != :z3
+        @warn "Z3 not found, skipping cegis and README example tests"
+    else
+        status, c = cegis((c, x) -> :($x + $c > 10 || $x <= 5), [:x => Int]; solver=z3)
+        @test status == :success
+        @test c >= 5
+
+        ctx = SMTContext(solver=z3, logic=:LIA)
+        declare(ctx, :a, Int)
+        assert!(ctx, forall([:x => Int], :(x + a > x)))
+        result = check_sat(ctx)
+        @test result.status == :sat
+        @test get_model(result)[:a] > 0
+
+        ctx = SMTContext(solver=z3, logic=:QF_LIA)
+        set_option!(ctx, :produce_unsat_cores, true)
+        declare(ctx, :x, Int)
+        assert!(ctx, :(x > 5), name=:c1)
+        assert!(ctx, :(x < 3), name=:c2)
+        assert!(ctx, :(x > 0), name=:c3)
+        result = check_sat(ctx)
+        @test result.status == :unsat
+        @test Set(get_unsat_core(result)) == Set([:c1, :c2])
+        @test isempty(get_model(result))
+    end
+end
+
+# CRG Grade C tests
+include("e2e_test.jl")
     include("property_test.jl")
 
 end
