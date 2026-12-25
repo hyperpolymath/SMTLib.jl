@@ -2386,26 +2386,20 @@ function evaluate(model::Dict{Symbol, Any}, expr)
 end
 
 """
-    get_unsat_core(ctx::SMTContext) -> Vector{Symbol}
+    get_unsat_core(result::SMTResult) -> Vector{Symbol}
 
-Retrieve the unsat core from the last `check_sat` result if it was UNSAT.
-Note: This requires `check_sat` to have been called with `get_unsat_core=true`.
-This helper is mostly for convenience if we stored the last result in the context,
-but currently `check_sat` returns the result. So this is a utility to parse
-from a result if we had it, or we rely on the result object.
+Names of the assertions in the unsat core of `result`. Empty unless the status is
+`:unsat` and the context had `:produce_unsat_cores` set.
 
-Actually, the `SMTResult` struct has an `unsat_core` field. This function
-is redundant if we just access that field. But for API completeness:
+A `SMTContext` does not keep its last result, so calling this on a context is an
+error: pass the result of `check_sat`.
 """
 function get_unsat_core(result::SMTResult)
     result.unsat_core
 end
 
-function get_unsat_core(ctx::SMTContext)
-    # This requires running check_sat first if not already done
-    # But for tests usually we pass the context after check_sat
-    # Let's assume there is a way to get the last result, or just throw error if not.
-    error("Use get_unsat_core(result) instead, or implement last_result tracking in SMTContext.")
+function get_unsat_core(::SMTContext)
+    error("A context does not keep its last result. Pass the result of check_sat to get_unsat_core.")
 end
 
 end # module

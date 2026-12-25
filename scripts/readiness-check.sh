@@ -40,9 +40,9 @@ check_required_files() {
   require_file "README.adoc"
   require_file "ROADMAP.adoc"
   require_file "CHANGELOG.adoc"
-  require_file "SECURITY.md"
-  require_file "CONTRIBUTING.md"
-  require_file "CODE_OF_CONDUCT.md"
+  require_file "SECURITY.adoc"
+  require_file ".github/CONTRIBUTING.md"
+  require_file "CODE_OF_CONDUCT.adoc"
   require_file "LICENSE"
   require_file ".github/CODEOWNERS"
   require_file "docs/release-readiness.adoc"
@@ -69,9 +69,9 @@ check_unresolved_placeholders() {
     README.adoc \
     ROADMAP.adoc \
     CHANGELOG.adoc \
-    SECURITY.md \
-    CONTRIBUTING.md \
-    CODE_OF_CONDUCT.md \
+    SECURITY.adoc \
+    .github/CONTRIBUTING.md \
+    CODE_OF_CONDUCT.adoc \
     docs \
     .machine_readable || true)"
 
