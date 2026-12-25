@@ -1193,6 +1193,10 @@ if satisfiable, and detects timeout conditions. Timeout is detected by:
 - Solver-specific error patterns (e.g. Z3's "timeout" in stderr)
 - Output containing only error messages with no sat/unsat/unknown verdict
 
+An `(error ...)` line before the verdict means the solver rejected a command, such
+as an assertion over an undeclared name, and then answered a different problem.
+The status is then `:unknown`, whatever the verdict says.
+
 # Arguments
 - `output::String`: Raw solver output.
 
@@ -1211,7 +1215,9 @@ function parse_result(output::String)
     status = :unknown
     for line in lines
         line = strip(line)
-        if line == "sat"
+        if startswith(line, "(error")
+            break
+        elseif line == "sat"
             status = :sat
             break
         elseif line == "unsat"
