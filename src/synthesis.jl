@@ -14,15 +14,15 @@ Attempts to find a constant value `C` such that `spec_func(C, input)` holds for 
 This is a simplified 0-th order synthesis (finding magic constants).
 
 # Arguments
-- `spec_func`: A function `f(C, input_val)` that returns a boolean expression.
+- `spec_func`: A function `f(C, input_val)` that returns a boolean `Expr` built from its arguments.
                `C` is the constant to synthesize, `input_val` is a test input.
 - `input_vars`: A list of variable names (Symbols) and their types (e.g. `[:x => Int]`) representing the input space.
 
 # Example
 ```julia
-# Synthesize C such that x + C > 10 for x > 5
-# spec: (C, x) -> (x > 5) => (x + C > 10)
-result = cegis((c, x) -> (x > 5) ==> (x + c > 10), [:x => Int])
+# Synthesize C such that x + C > 10 whenever x > 5
+status, c = cegis((c, x) -> :(\$x + \$c > 10 || \$x <= 5), [:x => Int])
+# status == :success and c >= 5
 ```
 """
 function cegis(spec_func, input_vars; solver=nothing, logic=:QF_LIA, max_iters=100)

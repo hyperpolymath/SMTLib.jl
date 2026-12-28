@@ -8,6 +8,17 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 == [Unreleased]
 
+== [0.2.3] - unreleased
+
+=== Fixed
+- `check_sat` returns `:unknown` when the solver rejects a command before its verdict. It returned the verdict on the remaining commands, so an assertion over an undeclared name came back as `:sat`.
+- README examples and API table call `get_model` and `get_unsat_core` on the `SMTResult`; the `SMTContext` forms they showed do not work. The quantifier example no longer declares a function, which `declare` does not support.
+- The `cegis` docstring example runs; it used `==>`, which Julia cannot apply.
+
+=== Added
+- Tests for `cegis` and for the README's solver-backed examples.
+- `[compat]` bound for `Test`.
+
 == [0.2.2] - 2026-10-09
 
 === Fixed

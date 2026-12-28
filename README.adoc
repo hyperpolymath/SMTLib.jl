@@ -13,8 +13,8 @@ image:https://api.thegreenwebfoundation.org/greencheckimage/github.com[Green Web
 [.lead]
 *A lightweight Julia interface to SMT solvers via SMT-LIB2, designed for verification, synthesis, and symbolic automation.*
 
-image:https://img.shields.io/badge/Project-Topology-9558B2[Topology,link="TOPOLOGY.md"]
-image:https://img.shields.io/badge/Completion-93%25-green[93%,link="TOPOLOGY.md"]
+image:https://img.shields.io/badge/Project-Topology-9558B2[Topology,link="TOPOLOGY.adoc"]
+image:https://img.shields.io/badge/Completion-93%25-green[93%,link="TOPOLOGY.adoc"]
 
 toc::[]
 
@@ -41,7 +41,20 @@ unsat cores, and more.
 * **Convenience macro** -- `@smt` for concise constraint specification
 * **Solver options** -- `set_option!` for fine-grained solver configuration
 * **Timeouts** -- control solver budgets deterministically
-* **Zero dependencies** -- pure Julia
+* **No third-party dependencies** -- pure Julia plus the `SHA` standard library
+
+== Installation
+
+SMTLib.jl is not in the General registry yet. Install it from this repository:
+
+[source,julia]
+----
+using Pkg
+Pkg.add(url="https://github.com/hyperpolymath/SMTLib.jl")
+----
+
+`check_sat` and `optimize` need a solver on `PATH` (for example `z3`). Building
+and printing SMT-LIB2 text does not.
 
 == Quick Start
 
@@ -80,10 +93,10 @@ result = check_sat(ctx)
 [cols="1,3", options="header"]
 |===
 | Function | Description
-| `declare(ctx, name, sort)` | Declare a constant or function
+| `declare(ctx, name, sort)` | Declare a constant
 | `assert!(ctx, expr)` | Add a constraint to the context
 | `check_sat(ctx)` | Check satisfiability, return `SMTResult`
-| `get_model(ctx)` | Retrieve model after SAT result
+| `get_model(result)` | Model of a SAT result (empty otherwise)
 | `reset!(ctx)` | Clear all declarations and assertions
 |===
 
@@ -152,7 +165,7 @@ result = check_sat(ctx)
 | Function | Description
 | `get_statistics(result)` | Solver performance statistics
 | `evaluate(model, expr)` | Evaluate expression in a model
-| `get_unsat_core(ctx)` | Extract unsat core from UNSAT result
+| `get_unsat_core(result)` | Unsat core of an UNSAT result
 |===
 
 === Convenience
@@ -188,10 +201,10 @@ pop!(ctx)
 [source,julia]
 ----
 ctx = SMTContext(logic=:LIA)
-declare(ctx, :f, Int => Int)
+declare(ctx, :a, Int)
 
-# For all x, f(x) > x
-assert!(ctx, forall([:x => Int], :(f(x) > x)))
+# For all x, x + a > x (true exactly when a > 0)
+assert!(ctx, forall([:x => Int], :(x + a > x)))
 
 result = check_sat(ctx)
 ----
@@ -226,7 +239,7 @@ assert!(ctx, :(x < 3), name=:c2)
 assert!(ctx, :(x > 0), name=:c3)
 
 result = check_sat(ctx)  # UNSAT
-core = get_unsat_core(ctx)  # [:c1, :c2]
+core = get_unsat_core(result)  # [:c1, :c2]
 ----
 
 == Repository Layout
@@ -236,7 +249,7 @@ Standard Julia package structure:
 ----
 SMTLib.jl/
 ├── src/          # Core library
-├── test/         # Unit tests (468 assertions)
+├── test/         # Unit, end-to-end and property tests
 ├── Project.toml  # Package metadata
 └── README.adoc   # This file
 ----
@@ -249,7 +262,7 @@ This repo keeps the SMT interface modular and independently reusable.
 == Status
 
 Stable, used across the Hyperpolymath verification stack.
-468 test assertions covering solver discovery, SMT-LIB generation, parsing,
+The test suite runs 760 assertions without a solver and over 870 with Z3 installed, covering solver discovery, SMT-LIB generation, parsing,
 quantifiers, optimization, theory helpers, unsat cores, and integration tests.
 
 === Release Readiness Baseline
