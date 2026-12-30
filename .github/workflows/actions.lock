@@ -68,6 +68,11 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0':
+        ref: 'v7.0.0'
+        commit: 'sha1-9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0'
+        owner_id: 44036562
+        repo_id: 197814629
     'actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d':
         ref: 'v6.0.0'
         commit: 'sha1-45bfe0192ca1faeb007ade9deae92b16b8254a0d'
@@ -100,14 +105,34 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
+    'denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed':
+        ref: 'v2.0.5'
+        commit: 'sha1-22d081ff2d3a40755e97629de92e3bcbfa7cf2ed'
+        owner_id: 42048915
+        repo_id: 356423100
     'dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31':
         ref: 'v1'
         commit: 'sha1-d915a31d3cb64096b97269d1c7dd6373c82e7d31'
         owner_id: 1940490
         repo_id: 260749683
+    'editorconfig-checker/action-editorconfig-checker@840e866d93b8e032123c23bac69dece044d4d84c':
+        ref: 'v2.2.0'
+        commit: 'sha1-840e866d93b8e032123c23bac69dece044d4d84c'
+        owner_id: 26415196
+        repo_id: 297874902
+    'erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124':
+        ref: 'v1.24.1'
+        commit: 'sha1-54075bcc5e249e4758d363f27d099f55d843f124'
+        owner_id: 47606891
+        repo_id: 331103973
     'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c':
         ref: 'v4.39.7'
         commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
+        owner_id: 9919
+        repo_id: 259445878
+    'github/codeql-action@7188fc363630916deb702c7fdcf4e481b751f97a':
+        ref: 'v4.37.1'
+        commit: 'sha1-7188fc363630916deb702c7fdcf4e481b751f97a'
         owner_id: 9919
         repo_id: 259445878
     'haskell-actions/setup@9f3ac506801e8cf9661c4418b85eac599d33e426':
@@ -123,13 +148,24 @@ dependencies:
     'hyperpolymath/standards@81dbf2dd854b1444fd6236fa2352474383b2c2b9':
         ref: '81dbf2dd854b1444fd6236fa2352474383b2c2b9'
         commit: 'sha1-81dbf2dd854b1444fd6236fa2352474383b2c2b9'
-        owner_id: 6759885
+        owner_id: 297579217
         repo_id: 1116521501
+        uses:
+            - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
+            - 'actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0'
+            - 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
+            - 'denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed'
+            - 'editorconfig-checker/action-editorconfig-checker@840e866d93b8e032123c23bac69dece044d4d84c'
+            - 'erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124'
+            - 'github/codeql-action@7188fc363630916deb702c7fdcf4e481b751f97a'
+            - 'ossf/scorecard-action@4eaacf0543bb3f2c246792bd56e8cdeffafb205a'
     'hyperpolymath/standards@bd0df9ead7faf0cdfe0e13e7966d91e28d0101d4':
         ref: 'bd0df9ead7faf0cdfe0e13e7966d91e28d0101d4'
         commit: 'sha1-bd0df9ead7faf0cdfe0e13e7966d91e28d0101d4'
-        owner_id: 6759885
+        owner_id: 297579217
         repo_id: 1116521501
+        uses:
+            - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
     'julia-actions/cache@9353db09a0f2bbbdec6f41791918c75d37391b36':
         ref: 'v3.5.0'
         commit: 'sha1-9353db09a0f2bbbdec6f41791918c75d37391b36'
@@ -140,6 +176,11 @@ dependencies:
         commit: 'sha1-da908477b5db94c10ffce8cfea9f2b3b9d5db687'
         owner_id: 53965732
         repo_id: 202020219
+    'ossf/scorecard-action@4eaacf0543bb3f2c246792bd56e8cdeffafb205a':
+        ref: 'v2.4.3'
+        commit: 'sha1-4eaacf0543bb3f2c246792bd56e8cdeffafb205a'
+        owner_id: 67707773
+        repo_id: 421101922
     'peter-evans/repository-dispatch@3f40440ec41d4ddbb8d5547227de8c83cd0ca85d':
         ref: 'v4.0.2'
         commit: 'sha1-3f40440ec41d4ddbb8d5547227de8c83cd0ca85d'
